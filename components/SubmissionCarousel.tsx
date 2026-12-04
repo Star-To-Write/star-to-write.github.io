@@ -19,7 +19,7 @@ export default function SubmissionCarousel({
     const [isFullscreen, setIsFullscreen] = useState(false);
 
     useEffect(() => {
-        if (!images || images.length === 0) return;
+        if (!images[current]?.asset || images.length === 0) return;
 
         images.forEach((image) => {
             const optimizedUrl =
@@ -64,12 +64,13 @@ export default function SubmissionCarousel({
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [isFullscreen]);
+    console.log(images)
 
     if (!images || images.length === 0) return null;
 
     return (
         <>
-            <div className="relative w-full max-w-5xl mx-auto mb-3">
+            { images[current].asset && <div className="relative w-full max-w-5xl mx-auto mb-3">
                 {/* Main Image */}
                 <div
                     className="relative w-full h-full min-h-[280px] flex items-center justify-center cursor-zoom-in"
@@ -113,7 +114,7 @@ export default function SubmissionCarousel({
                     (Image {current + 1} of {images.length})
                 </p>
             </div>
-
+}
             {isFullscreen && (
                 <div
                     className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"

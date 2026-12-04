@@ -36,17 +36,18 @@ export default function SubmissionsClient({
     }, [searchTerm, selectedCategory, sortBy]);
 
     const filtered = useMemo(() => {
+        const search = searchTerm.toLowerCase();
+
         return submissions.filter((s) => {
-            const matchesSearch =
-                s.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                s.author.name
-                    ?.toLowerCase()
-                    .includes(searchTerm.toLowerCase()) ||
-                s.excerpt?.toLowerCase().includes(searchTerm.toLowerCase());
+            const matchesSearch = [
+                s.title,
+                s.author?.name,
+                s.excerpt,
+            ].some((value) => value?.toLowerCase().includes(search));
 
             const matchesCategory =
                 selectedCategory === "All Categories" ||
-                s.category.title === selectedCategory;
+                s.category?.title === selectedCategory;
 
             return matchesSearch && matchesCategory;
         });
