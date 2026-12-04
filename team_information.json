@@ -38,12 +38,17 @@
           "name": "Krysha Santiaguel",
           "role": "Managerial Graphic Designer",
           "description": "Helloo!! My name is Krysha, I am the Managerial Graphic Designer for Star to Write and member of the Art Team — I create promotional graphics for our social media, as well as general designs for submissions. I am super passionate about writing; you can find my work published in places such as The Words Faire, Blue Marble Review, and the Scholastic Art and Writing Awards! I love Star to Write and everything that we stand for, and I am so grateful to be apart of this team. ❤",
-          "image_url": "/staff/krysha.jpg"
+          "image_url": "/staff/krysha.JPG"
         },
         {
           "name": "Karin",
           "role": "Head of Website Management",
           "description": "i like cheese",
+          "image_url": "/staff/staff.jpeg"
+        },
+        {
+          "name": "Baltej Banwait",
+          "role": "Website Support & Content Creation",
           "image_url": "/staff/staff.jpeg"
         }
       ]

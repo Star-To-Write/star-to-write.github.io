@@ -38,11 +38,11 @@ export default function SubmissionsClient({
     const filtered = useMemo(() => {
         return submissions.filter((s) => {
             const matchesSearch =
-                s.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                s.title.toLowerCase().includes(searchTerm?.toLowerCase()) ||
                 s.author.name
                     ?.toLowerCase()
-                    .includes(searchTerm.toLowerCase()) ||
-                s.excerpt?.toLowerCase().includes(searchTerm.toLowerCase());
+                    .includes(searchTerm?.toLowerCase()) ||
+                s.excerpt?.toLowerCase().includes(searchTerm?.toLowerCase());
 
             const matchesCategory =
                 selectedCategory === "All Categories" ||
