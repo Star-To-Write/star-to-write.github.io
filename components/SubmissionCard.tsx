@@ -17,10 +17,14 @@ export function SubmissionCard({
     stats,
     tags,
 }: Submission) {
+    const categoryUrl = category?.slug
+        ? `/${category.slug}/${slug}`
+        : undefined;
+
     const handleShare = () => {
         // Mock share functionality
         navigator.clipboard.writeText(
-            `Check out "${title}" by ${author.name} on Star to Write!\nhttps://startowrite.vercel.dev/${category.slug}/${slug}`,
+            `Check out "${title}" by ${author?.name ?? "an author"} on Star to Write!${categoryUrl ? `\nhttps://startowrite.vercel.dev${categoryUrl}` : ""}`,
         );
         // You could add a toast notification here
         // NOTE: also you can add google and facebook and stuff like that, personally not a fan of it.
@@ -47,7 +51,7 @@ export function SubmissionCard({
                             className="bg-[#d4af37]/90 text-primary-foreground px-3 py-1 rounded-full text-xs uppercase tracking-wider"
                             style={{ fontFamily: "Inter, sans-serif" }}
                         >
-                            {category.title}
+                            {category?.title ?? "Uncategorized"}
                         </span>
                     </div>
                 </div>
@@ -85,7 +89,10 @@ export function SubmissionCard({
                     className="text-sm text-muted-foreground mb-3"
                     style={{ fontFamily: "Inter, sans-serif" }}
                 >
-                    By {author.anonymous ? "An Anonymous Writer" : author.name}
+                    By{" "}
+                    {author?.anonymous
+                        ? "An Anonymous Writer"
+                        : (author?.name ?? "Unknown author")}
                 </p>
 
                 <p
@@ -126,17 +133,17 @@ export function SubmissionCard({
                         </button>
                     </div>
 
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-primary hover:text-primary-foreground hover:bg-primary"
-                        style={{ fontFamily: "Inter, sans-serif" }}
-                        asChild
-                    >
-                        <Link href={`/${category.slug}/${slug}`}>
-                            Read More
-                        </Link>
-                    </Button>
+                    {categoryUrl && (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-primary hover:text-primary-foreground hover:bg-primary"
+                            style={{ fontFamily: "Inter, sans-serif" }}
+                            asChild
+                        >
+                            <Link href={categoryUrl}>Read More</Link>
+                        </Button>
+                    )}
                 </div>
             </div>
         </div>
