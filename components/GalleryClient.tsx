@@ -43,6 +43,8 @@ export default function GalleryClient({
     const [userHash, setUserHash] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 10;
+    const selectedImages = selectedPiece?.images ?? [];
+    const selectedImageUrl = selectedImages[0]?.asset?.url;
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -444,14 +446,22 @@ export default function GalleryClient({
                                     </div>
                                 )}
 
-                                <Image
-                                    src={piece.images[0]?.asset.url || ""}
-                                    alt={piece.images[0]?.alt || piece.title}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 40vw"
-                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
-                                    onClick={() => handleView(piece)}
-                                />
+                                {piece.images?.[0]?.asset?.url ? (
+                                    <Image
+                                        src={piece.images[0]?.asset?.url ?? ""}
+                                        alt={
+                                            piece.images[0]?.alt || piece.title
+                                        }
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 40vw"
+                                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                                        onClick={() => handleView(piece)}
+                                    />
+                                ) : (
+                                    <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                                        No image available
+                                    </div>
+                                )}
 
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b132b]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -604,18 +614,22 @@ export default function GalleryClient({
 
                         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(320px,1fr)_minmax(360px,1fr)] min-h-0">
                             <div className="relative bg-[#0b132b]/50 flex items-center justify-center p-6 min-h-[320px] sm:min-h-[360px] lg:min-h-0">
-                                {selectedPiece.images.length > 1 ? (
+                                {selectedImages.length > 1 ? (
                                     <SubmissionCarousel
-                                        images={selectedPiece.images}
+                                        images={selectedImages}
                                     />
-                                ) : (
+                                ) : selectedImageUrl ? (
                                     <Image
-                                        src={selectedPiece.images[0].asset.url}
+                                        src={selectedImageUrl}
                                         alt={selectedPiece.title}
                                         fill
                                         sizes="100vw"
                                         className="object-contain min-h-[150px] w-auto"
                                     />
+                                ) : (
+                                    <div className="text-sm text-muted-foreground">
+                                        No image available
+                                    </div>
                                 )}
                             </div>
 

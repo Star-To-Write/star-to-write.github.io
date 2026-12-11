@@ -128,11 +128,14 @@ author->{
                             </Button>
                         </div>
 
-                        {submission.images && (
+                        {submission.images?.[0]?.asset?.url && (
                             <div className="relative">
                                 <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-gradient-to-br from-[#d4af37]/10 to-transparent">
                                     <Image
-                                        src={submission.images[0].asset.url}
+                                        src={
+                                            submission.images[0]?.asset?.url ??
+                                            ""
+                                        }
                                         alt={submission.title}
                                         fill
                                         sizes="(max-width: 768px) 100vw, 33vw"

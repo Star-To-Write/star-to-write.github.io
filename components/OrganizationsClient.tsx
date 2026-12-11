@@ -432,12 +432,8 @@ export default function OrganizationsClient({
                               );
                               break;
                             case "instagram":
-                              console.log("hi");
-                              console.log(social);
-                              console.log(url);
 
                               url = `https://instagram.com/${social.username}`;
-                              console.log(url);
 
                               icon = (
                                 <svg

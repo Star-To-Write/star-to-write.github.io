@@ -151,7 +151,6 @@ export const submissionType = defineType({
             ],
             validation: (Rule) =>
                 Rule.custom((value, context) => {
-                    console.log(document);
 
                     const categoryIsPdf = isPdfCategory(
                         (context.document?.category as { _ref?: string })?._ref,
@@ -179,7 +178,6 @@ export const submissionType = defineType({
             },
             validation: (Rule) =>
                 Rule.custom((value, context) => {
-                    console.log(context.document);
                     const categoryIsPdf = isPdfCategory(
                         (context.document?.category as { _ref?: string })?._ref,
                     );
