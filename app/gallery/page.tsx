@@ -16,12 +16,15 @@ type GalleryQueryResult = {
     description: string;
     category: string;
     featured: boolean;
-    images: {
-        asset: {
-            url: string;
-        };
-        alt?: string;
-    }[];
+    images?: (
+        | {
+              asset?: {
+                  url?: string | null;
+              } | null;
+              alt?: string | null;
+          }
+        | null
+    )[] | null;
 };
 
 type GalleryStatsRow = {
@@ -114,10 +117,12 @@ export default async function GalleryPage() {
         category: item.category,
         featured: item.featured ?? false,
         images:
-            item.images?.map((image) => ({
-                asset: image.asset,
-                alt: image.alt ?? "",
-            })) ?? [],
+            item.images?.flatMap((image) => {
+                const url = image?.asset?.url;
+                return url
+                    ? [{ asset: { url }, alt: image.alt ?? "" }]
+                    : [];
+            }) ?? [],
         likes: statsMap.get(item._id)?.likes ?? 0,
         comments: commentCounts.get(item._id) ?? 0,
         views: statsMap.get(item._id)?.views ?? 0,

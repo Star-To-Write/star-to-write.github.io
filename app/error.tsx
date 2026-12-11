@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertCircle, ArrowLeft, Heart } from "lucide-react";
 
 interface ErrorProps {
-    error: Error;
+    error: Error & { digest?: string };
     reset: () => void;
 }
 
@@ -45,6 +45,11 @@ export default function Error({ error, reset }: ErrorProps) {
                     <code className="bg-background mb-3 rounded-sm p-2 text-left text-red-500 border border-border">
                         {error.stack}
                     </code>
+                    {error.digest && (
+                        <code className="bg-background mb-3 rounded-sm p-2 text-left text-muted-foreground border border-border">
+                            Error ID: {error.digest}
+                        </code>
+                    )}
                     <button
                         type="button"
                         onClick={reset}

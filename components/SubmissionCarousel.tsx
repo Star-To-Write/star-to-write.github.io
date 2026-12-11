@@ -1,27 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 type ImageType = {
-    asset: {
-        url: string;
-    };
-};
+    asset?: {
+        url?: string | null;
+    } | null;
+} | null;
 
 export default function SubmissionCarousel({
     images,
 }: {
-    images: ImageType[];
+    images?: ImageType[] | null;
 }) {
     const [current, setCurrent] = useState(0);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const validImages = useMemo(
+        () =>
+            Array.isArray(images)
+                ? images.filter(
+                      (
+                          image,
+                      ): image is { asset: { url: string } } =>
+                          typeof image?.asset?.url === "string" &&
+                          image.asset.url.length > 0,
+                  )
+                : [],
+        [images],
+    );
+    const currentIndex =
+        validImages.length > 0 ? current % validImages.length : 0;
+    const currentImage = validImages[currentIndex];
 
     useEffect(() => {
-        if (!images[current]?.asset || images.length === 0) return;
+        if (validImages.length === 0) return;
 
-        images.forEach((image) => {
+        validImages.forEach((image) => {
             const optimizedUrl =
                 "/_next/image?url=" +
                 encodeURIComponent(image.asset.url) +
@@ -29,21 +45,23 @@ export default function SubmissionCarousel({
             const img = new window.Image();
             img.src = optimizedUrl;
         });
-    }, [images]);
+    }, [validImages]);
 
     const prev = () => {
-        setCurrent((current) => (current - 1 + images.length) % images.length);
+        setCurrent(
+            (current) => (current - 1 + validImages.length) % validImages.length,
+        );
     };
 
     const next = () => {
-        setCurrent((current) => (current + 1) % images.length);
+        setCurrent((current) => (current + 1) % validImages.length);
     };
 
     const openFullscreen = () => setIsFullscreen(true);
     const closeFullscreen = () => setIsFullscreen(false);
 
     useEffect(() => {
-        if (!isFullscreen) return;
+        if (!isFullscreen || validImages.length === 0) return;
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
@@ -63,21 +81,20 @@ export default function SubmissionCarousel({
 
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [isFullscreen]);
-    console.log(images)
+    }, [isFullscreen, validImages.length]);
 
-    if (!images || images.length === 0) return null;
+    if (!currentImage) return null;
 
     return (
         <>
-            { images[current].asset && <div className="relative w-full max-w-5xl mx-auto mb-3">
+            <div className="relative w-full max-w-5xl mx-auto mb-3">
                 {/* Main Image */}
                 <div
                     className="relative w-full h-full min-h-[280px] flex items-center justify-center cursor-zoom-in"
                     onClick={openFullscreen}
                 >
                     <Image
-                        src={images[current].asset.url}
+                        src={currentImage.asset.url}
                         alt="Submission image"
                         fill
                         sizes="100vw"
@@ -111,10 +128,9 @@ export default function SubmissionCarousel({
                     />
                 </button>
                 <p className="text-center italic text-gray-500">
-                    (Image {current + 1} of {images.length})
+                    (Image {currentIndex + 1} of {validImages.length})
                 </p>
             </div>
-}
             {isFullscreen && (
                 <div
                     className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
@@ -134,7 +150,7 @@ export default function SubmissionCarousel({
 
                         <div className="relative w-full h-[calc(100vh-6rem)] sm:h-[calc(100vh-5rem)]">
                             <Image
-                                src={images[current].asset.url}
+                                src={currentImage.asset.url}
                                 alt="Submission image fullscreen"
                                 fill
                                 sizes="100vw"
@@ -166,7 +182,7 @@ export default function SubmissionCarousel({
                         </button>
 
                         <div className="mt-4 text-center text-sm text-white/80 sm:text-base">
-                            Image {current + 1} of {images.length}
+                            Image {currentIndex + 1} of {validImages.length}
                         </div>
                     </div>
                 </div>
